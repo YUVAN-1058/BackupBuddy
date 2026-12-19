@@ -1,0 +1,908 @@
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+
+import '../models/app_models.dart';
+import '../theme/app_colors.dart';
+
+/// Clearly separated mock/sample data service for hackathon frontend preview.
+/// Replace these loaders with generated Serverpod `client.*` RPC calls when
+/// connecting to the backend database.
+class MockDataService {
+  MockDataService._();
+
+  static const PassengerProfile currentPassenger = PassengerProfile(
+    id: 'p_001',
+    name: 'Ananya Sharma',
+    initials: 'AS',
+    phone: '+91 98450 22190',
+    email: 'ananya.sharma@backupbuddy.in',
+    rating: 4.86,
+    reliabilityScore: 96,
+    completedBookings: 42,
+    noShowCount: 0,
+    punctualityRate: 97.6,
+    statusLabel: 'Trusted Rider',
+    avatarColor: AppColors.teal,
+    memberSince: 'Aug 2024',
+  );
+
+  static const List<DriverProfile> drivers = [
+    DriverProfile(
+      id: 'd_001',
+      name: 'Rajesh Kulkarni',
+      initials: 'RK',
+      phone: '+91 98801 44512',
+      email: 'rajesh.k@backupbuddy.in',
+      rating: 4.92,
+      reliabilityScore: 96,
+      completedRides: 214,
+      totalCancellations: 4,
+      justifiedCancellations: 3,
+      unjustifiedCancellations: 1,
+      isVerified: true,
+      isAvailable: true,
+      todayEarnings: 1840,
+      avatarColor: AppColors.blue,
+      memberSince: 'Jan 2024',
+      vehicle: VehicleInfo(
+        model: 'Hyundai Alcazar SX (6-Str)',
+        registrationNumber: 'KA 01 MJ 4821',
+        color: 'Deep Navy',
+        totalSeats: 5,
+        fuelType: 'Hybrid',
+        isVerified: true,
+        insuranceValidUntil: 'Nov 2027',
+      ),
+    ),
+    DriverProfile(
+      id: 'd_002',
+      name: 'Vikram Nair',
+      initials: 'VN',
+      phone: '+91 99002 78134',
+      email: 'vikram.nair@backupbuddy.in',
+      rating: 4.88,
+      reliabilityScore: 94,
+      completedRides: 168,
+      totalCancellations: 3,
+      justifiedCancellations: 2,
+      unjustifiedCancellations: 1,
+      isVerified: true,
+      isAvailable: true,
+      todayEarnings: 1260,
+      avatarColor: AppColors.teal,
+      memberSince: 'Mar 2024',
+      vehicle: VehicleInfo(
+        model: 'Toyota Innova Hycross',
+        registrationNumber: 'KA 03 NK 9012',
+        color: 'Pearl White',
+        totalSeats: 6,
+        fuelType: 'Hybrid',
+        isVerified: true,
+        insuranceValidUntil: 'Feb 2028',
+      ),
+    ),
+    DriverProfile(
+      id: 'd_003',
+      name: 'Meera Iyer',
+      initials: 'MI',
+      phone: '+91 97400 51923',
+      email: 'meera.iyer@backupbuddy.in',
+      rating: 4.95,
+      reliabilityScore: 98,
+      completedRides: 192,
+      totalCancellations: 1,
+      justifiedCancellations: 1,
+      unjustifiedCancellations: 0,
+      isVerified: true,
+      isAvailable: true,
+      todayEarnings: 1510,
+      avatarColor: Color(0xFF4F46E5),
+      memberSince: 'Nov 2023',
+      vehicle: VehicleInfo(
+        model: 'MG ZS EV Exclusive',
+        registrationNumber: 'KA 05 ER 3310',
+        color: 'Steel Silver',
+        totalSeats: 4,
+        fuelType: 'Electric',
+        isVerified: true,
+        insuranceValidUntil: 'Sep 2027',
+      ),
+    ),
+    DriverProfile(
+      id: 'd_004',
+      name: 'Arjun Deshmukh',
+      initials: 'AD',
+      phone: '+91 96112 30874',
+      email: 'arjun.d@backupbuddy.in',
+      rating: 4.74,
+      reliabilityScore: 87,
+      completedRides: 94,
+      totalCancellations: 6,
+      justifiedCancellations: 3,
+      unjustifiedCancellations: 3,
+      isVerified: true,
+      isAvailable: false,
+      todayEarnings: 680,
+      avatarColor: Color(0xFFEA580C),
+      memberSince: 'May 2024',
+      vehicle: VehicleInfo(
+        model: 'Maruti Ertiga Smart',
+        registrationNumber: 'KA 04 PT 7645',
+        color: 'Graphite Grey',
+        totalSeats: 5,
+        fuelType: 'CNG',
+        isVerified: true,
+        insuranceValidUntil: 'Jul 2027',
+      ),
+    ),
+    DriverProfile(
+      id: 'd_005',
+      name: 'Karthik Reddy',
+      initials: 'KR',
+      phone: '+91 98441 66789',
+      email: 'karthik.r@backupbuddy.in',
+      rating: 4.81,
+      reliabilityScore: 91,
+      completedRides: 132,
+      totalCancellations: 2,
+      justifiedCancellations: 2,
+      unjustifiedCancellations: 0,
+      isVerified: true,
+      isAvailable: true,
+      todayEarnings: 940,
+      avatarColor: Color(0xFF0284C7),
+      memberSince: 'Feb 2024',
+      vehicle: VehicleInfo(
+        model: 'Tata Nexon EV Max',
+        registrationNumber: 'KA 51 EV 2208',
+        color: 'Teal Oxide',
+        totalSeats: 4,
+        fuelType: 'Electric',
+        isVerified: true,
+        insuranceValidUntil: 'Jan 2028',
+      ),
+    ),
+  ];
+
+  static const List<PassengerProfile> passengers = [
+    currentPassenger,
+    PassengerProfile(
+      id: 'p_002',
+      name: 'Rohan Mehta',
+      initials: 'RM',
+      phone: '+91 98451 11223',
+      email: 'rohan.m@example.com',
+      rating: 4.78,
+      reliabilityScore: 93,
+      completedBookings: 28,
+      noShowCount: 1,
+      punctualityRate: 92.8,
+      statusLabel: 'Verified Rider',
+      avatarColor: AppColors.blue,
+    ),
+    PassengerProfile(
+      id: 'p_003',
+      name: 'Priya Menon',
+      initials: 'PM',
+      phone: '+91 99003 44556',
+      email: 'priya.m@example.com',
+      rating: 4.94,
+      reliabilityScore: 99,
+      completedBookings: 61,
+      noShowCount: 0,
+      punctualityRate: 99.1,
+      statusLabel: 'Gold Reliable',
+      avatarColor: Color(0xFF6366F1),
+    ),
+    PassengerProfile(
+      id: 'p_004',
+      name: 'Siddharth Rao',
+      initials: 'SR',
+      phone: '+91 97409 88771',
+      email: 'sid.rao@example.com',
+      rating: 4.61,
+      reliabilityScore: 84,
+      completedBookings: 15,
+      noShowCount: 2,
+      punctualityRate: 86.0,
+      statusLabel: 'Watchlist',
+      avatarColor: Color(0xFFD97706),
+    ),
+  ];
+
+  static const List<RouteStop> corridorStops = [
+    RouteStop(
+      code: 'A',
+      name: 'Indiranagar Metro',
+      kmFromStart: 0,
+      mapPosition: Offset(0.14, 0.78),
+    ),
+    RouteStop(
+      code: 'B',
+      name: 'Koramangala Forum',
+      kmFromStart: 10,
+      mapPosition: Offset(0.38, 0.56),
+    ),
+    RouteStop(
+      code: 'C',
+      name: 'Silk Board Junction',
+      kmFromStart: 20,
+      mapPosition: Offset(0.64, 0.42),
+    ),
+    RouteStop(
+      code: 'D',
+      name: 'Electronic City Ph-1',
+      kmFromStart: 30,
+      mapPosition: Offset(0.86, 0.20),
+    ),
+  ];
+
+  static const List<RouteStop> airportStops = [
+    RouteStop(
+      code: 'A',
+      name: 'Whitefield ITPL',
+      kmFromStart: 0,
+      mapPosition: Offset(0.16, 0.72),
+    ),
+    RouteStop(
+      code: 'B',
+      name: 'Marathahalli Bridge',
+      kmFromStart: 9,
+      mapPosition: Offset(0.36, 0.52),
+    ),
+    RouteStop(
+      code: 'C',
+      name: 'Hebbal Flyover',
+      kmFromStart: 24,
+      mapPosition: Offset(0.62, 0.34),
+    ),
+    RouteStop(
+      code: 'D',
+      name: 'KIA Airport T2',
+      kmFromStart: 42,
+      mapPosition: Offset(0.84, 0.16),
+    ),
+  ];
+
+  static const List<RouteStop> techParkStops = [
+    RouteStop(
+      code: 'A',
+      name: 'Jayanagar 4th Block',
+      kmFromStart: 0,
+      mapPosition: Offset(0.18, 0.80),
+    ),
+    RouteStop(
+      code: 'B',
+      name: 'BTM Layout',
+      kmFromStart: 6,
+      mapPosition: Offset(0.42, 0.62),
+    ),
+    RouteStop(
+      code: 'C',
+      name: 'HSR Sector 2',
+      kmFromStart: 13,
+      mapPosition: Offset(0.65, 0.40),
+    ),
+    RouteStop(
+      code: 'D',
+      name: 'Bellandur EcoSpace',
+      kmFromStart: 21,
+      mapPosition: Offset(0.85, 0.22),
+    ),
+  ];
+
+  static List<SharedRide> buildInitialRides() {
+    return [
+      SharedRide(
+        id: 'RIDE-1042',
+        driver: drivers[0],
+        origin: 'Indiranagar Metro',
+        destination: 'Electronic City Ph-1',
+        stops: corridorStops,
+        departureTime: '08:45 AM',
+        dateLabel: 'Today, 19 Dec',
+        estimatedMinutes: 46,
+        totalDistanceKm: 30,
+        totalRouteFare: 300,
+        totalSeats: 5,
+        availableSeats: 2,
+        extraDetourKm: 1.4,
+        routeOverlapPercent: 92,
+        isActive: true,
+        boardingOtp: '4829',
+        segments: const [
+          PassengerSegment(
+            passengerId: 'p_002',
+            passengerName: 'Passenger 1 (Rohan)',
+            pickupStopIndex: 0,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger1,
+          ),
+          PassengerSegment(
+            passengerId: 'p_003',
+            passengerName: 'Passenger 2 (Priya)',
+            pickupStopIndex: 1,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger2,
+          ),
+          PassengerSegment(
+            passengerId: 'p_005',
+            passengerName: 'Passenger 3 (Kabir)',
+            pickupStopIndex: 2,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger3,
+          ),
+        ],
+      ),
+      SharedRide(
+        id: 'RIDE-1048',
+        driver: drivers[2],
+        origin: 'Whitefield ITPL',
+        destination: 'KIA Airport T2',
+        stops: airportStops,
+        departureTime: '09:30 AM',
+        dateLabel: 'Today, 19 Dec',
+        estimatedMinutes: 58,
+        totalDistanceKm: 42,
+        totalRouteFare: 640,
+        totalSeats: 4,
+        availableSeats: 2,
+        extraDetourKm: 2.1,
+        routeOverlapPercent: 86,
+        boardingOtp: '7194',
+        segments: const [
+          PassengerSegment(
+            passengerId: 'p_006',
+            passengerName: 'Devika S.',
+            pickupStopIndex: 0,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger1,
+          ),
+          PassengerSegment(
+            passengerId: 'p_007',
+            passengerName: 'Nikhil P.',
+            pickupStopIndex: 1,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger2,
+          ),
+        ],
+      ),
+      SharedRide(
+        id: 'RIDE-1055',
+        driver: drivers[1],
+        origin: 'Jayanagar 4th Block',
+        destination: 'Bellandur EcoSpace',
+        stops: techParkStops,
+        departureTime: '10:00 AM',
+        dateLabel: 'Today, 19 Dec',
+        estimatedMinutes: 34,
+        totalDistanceKm: 21,
+        totalRouteFare: 260,
+        totalSeats: 6,
+        availableSeats: 3,
+        extraDetourKm: 0.8,
+        routeOverlapPercent: 95,
+        boardingOtp: '3052',
+        segments: const [
+          PassengerSegment(
+            passengerId: 'p_008',
+            passengerName: 'Sneha G.',
+            pickupStopIndex: 0,
+            dropStopIndex: 3,
+            seats: 2,
+            color: AppColors.routePassenger1,
+          ),
+          PassengerSegment(
+            passengerId: 'p_009',
+            passengerName: 'Aravind B.',
+            pickupStopIndex: 1,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger2,
+          ),
+        ],
+      ),
+      SharedRide(
+        id: 'RIDE-1061',
+        driver: drivers[4],
+        origin: 'Indiranagar Metro',
+        destination: 'Electronic City Ph-1',
+        stops: corridorStops,
+        departureTime: '09:00 AM',
+        dateLabel: 'Today, 19 Dec',
+        estimatedMinutes: 44,
+        totalDistanceKm: 30,
+        totalRouteFare: 320,
+        totalSeats: 4,
+        availableSeats: 3,
+        extraDetourKm: 1.9,
+        routeOverlapPercent: 89,
+        isBackupCandidate: true,
+        boardingOtp: '6418',
+        segments: const [
+          PassengerSegment(
+            passengerId: 'p_010',
+            passengerName: 'Tanvi V.',
+            pickupStopIndex: 1,
+            dropStopIndex: 3,
+            seats: 1,
+            color: AppColors.routePassenger2,
+          ),
+        ],
+      ),
+    ];
+  }
+
+  static List<Booking> buildInitialBookings(List<SharedRide> rides) {
+    return [
+      Booking(
+        id: 'BK-9012',
+        ride: rides[0],
+        pickupName: 'Koramangala Forum',
+        dropName: 'Electronic City Ph-1',
+        seats: 1,
+        distanceKm: 20,
+        fare: 121,
+        status: BookingStatus.active,
+        dateLabel: 'Today, 19 Dec · 08:45 AM',
+        boardingOtp: '4829',
+      ),
+      Booking(
+        id: 'BK-8988',
+        ride: rides[1],
+        pickupName: 'Whitefield ITPL',
+        dropName: 'KIA Airport T2',
+        seats: 1,
+        distanceKm: 42,
+        fare: 268,
+        status: BookingStatus.upcoming,
+        dateLabel: 'Tomorrow, 20 Dec · 09:30 AM',
+        boardingOtp: '7194',
+      ),
+      Booking(
+        id: 'BK-8840',
+        ride: rides[2],
+        pickupName: 'Jayanagar 4th Block',
+        dropName: 'Bellandur EcoSpace',
+        seats: 1,
+        distanceKm: 21,
+        fare: 108,
+        status: BookingStatus.completed,
+        dateLabel: '16 Dec · 09:10 AM',
+        boardingOtp: '3052',
+        hasRated: false,
+      ),
+      Booking(
+        id: 'BK-8792',
+        ride: rides[3],
+        pickupName: 'Indiranagar Metro',
+        dropName: 'Electronic City Ph-1',
+        seats: 1,
+        distanceKm: 30,
+        fare: 158,
+        status: BookingStatus.recovered,
+        dateLabel: '14 Dec · 08:30 AM',
+        boardingOtp: '6418',
+        recoveredFromDriver: 'Arjun Deshmukh',
+        cancellationReason: 'Vehicle breakdown reported near Silk Board',
+        hasRated: true,
+      ),
+      Booking(
+        id: 'BK-8701',
+        ride: rides[2],
+        pickupName: 'BTM Layout',
+        dropName: 'Bellandur EcoSpace',
+        seats: 2,
+        distanceKm: 15,
+        fare: 174,
+        status: BookingStatus.cancelled,
+        dateLabel: '10 Dec · 06:15 PM',
+        boardingOtp: '1120',
+        cancellationReason: 'Personal schedule change by driver',
+      ),
+    ];
+  }
+
+  static List<BookingRequest> buildInitialRequests() {
+    return const [
+      BookingRequest(
+        id: 'REQ-401',
+        rideId: 'RIDE-1042',
+        passengerName: 'Ananya Sharma',
+        passengerInitials: 'AS',
+        passengerRating: 4.86,
+        pickup: 'Koramangala Forum',
+        drop: 'Electronic City Ph-1',
+        seatsRequested: 1,
+        estimatedFare: 121,
+        distanceKm: 20,
+      ),
+      BookingRequest(
+        id: 'REQ-402',
+        rideId: 'RIDE-1042',
+        passengerName: 'Varun Krishnan',
+        passengerInitials: 'VK',
+        passengerRating: 4.79,
+        pickup: 'Silk Board Junction',
+        drop: 'Electronic City Ph-1',
+        seatsRequested: 1,
+        estimatedFare: 76,
+        distanceKm: 10,
+      ),
+    ];
+  }
+
+  static List<ReplacementDriverOption> buildReplacementOptions() {
+    return [
+      ReplacementDriverOption(
+        id: 'REP-01',
+        driver: drivers[2], // Meera Iyer
+        routeMatchPercent: 95,
+        availableSeats: 3,
+        etaMinutes: 5,
+        additionalDistanceKm: 1.2,
+        revisedFare: 125,
+        originalFare: 121,
+        passengerStatus: RecoveryAcceptanceStatus.pending,
+      ),
+      ReplacementDriverOption(
+        id: 'REP-02',
+        driver: drivers[1], // Vikram Nair
+        routeMatchPercent: 91,
+        availableSeats: 4,
+        etaMinutes: 8,
+        additionalDistanceKm: 2.0,
+        revisedFare: 132,
+        originalFare: 121,
+        passengerStatus: RecoveryAcceptanceStatus.pending,
+      ),
+      ReplacementDriverOption(
+        id: 'REP-03',
+        driver: drivers[4], // Karthik Reddy
+        routeMatchPercent: 88,
+        availableSeats: 2,
+        etaMinutes: 11,
+        additionalDistanceKm: 2.8,
+        revisedFare: 118,
+        originalFare: 121,
+        passengerStatus: RecoveryAcceptanceStatus.pending,
+      ),
+    ];
+  }
+
+  /// 8-passenger group recovery split across Vehicle A (4), B (3), C (1).
+  static List<VehicleAllocationGroup> buildGroupRecoveryAllocations() {
+    return const [
+      VehicleAllocationGroup(
+        id: 'GRP-A',
+        label: 'Vehicle A',
+        driverName: 'Vikram Nair',
+        vehicleModel: 'Toyota Innova Hycross',
+        registrationNumber: 'KA 03 NK 9012',
+        reliabilityScore: 94,
+        totalCapacity: 4,
+        pickupLocation: 'Indiranagar Metro Gate 2',
+        etaMinutes: 6,
+        accentColor: AppColors.routeVehicleA,
+        passengers: [
+          GroupPassengerAllocation(
+            passengerId: 'gp1',
+            passengerName: 'Ananya Sharma',
+            pickupPoint: 'Indiranagar Metro',
+            revisedFare: 128,
+            status: RecoveryAcceptanceStatus.pending,
+          ),
+          GroupPassengerAllocation(
+            passengerId: 'gp2',
+            passengerName: 'Rohan Mehta',
+            pickupPoint: 'Indiranagar Metro',
+            revisedFare: 128,
+            status: RecoveryAcceptanceStatus.accepted,
+          ),
+          GroupPassengerAllocation(
+            passengerId: 'gp3',
+            passengerName: 'Priya Menon',
+            pickupPoint: 'Koramangala Forum',
+            revisedFare: 102,
+            status: RecoveryAcceptanceStatus.accepted,
+          ),
+          GroupPassengerAllocation(
+            passengerId: 'gp4',
+            passengerName: 'Kabir Joshi',
+            pickupPoint: 'Koramangala Forum',
+            revisedFare: 102,
+            status: RecoveryAcceptanceStatus.accepted,
+          ),
+        ],
+      ),
+      VehicleAllocationGroup(
+        id: 'GRP-B',
+        label: 'Vehicle B',
+        driverName: 'Meera Iyer',
+        vehicleModel: 'MG ZS EV Exclusive',
+        registrationNumber: 'KA 05 ER 3310',
+        reliabilityScore: 98,
+        totalCapacity: 3,
+        pickupLocation: 'Koramangala Water Tank',
+        etaMinutes: 9,
+        accentColor: AppColors.routeVehicleB,
+        passengers: [
+          GroupPassengerAllocation(
+            passengerId: 'gp5',
+            passengerName: 'Devika Sen',
+            pickupPoint: 'Koramangala Water Tank',
+            revisedFare: 112,
+            status: RecoveryAcceptanceStatus.accepted,
+          ),
+          GroupPassengerAllocation(
+            passengerId: 'gp6',
+            passengerName: 'Nikhil Pillai',
+            pickupPoint: 'Silk Board Junction',
+            revisedFare: 84,
+            status: RecoveryAcceptanceStatus.accepted,
+          ),
+          GroupPassengerAllocation(
+            passengerId: 'gp7',
+            passengerName: 'Sneha Gupta',
+            pickupPoint: 'Silk Board Junction',
+            revisedFare: 84,
+            status: RecoveryAcceptanceStatus.pending,
+          ),
+        ],
+      ),
+      VehicleAllocationGroup(
+        id: 'GRP-C',
+        label: 'Vehicle C',
+        driverName: 'Karthik Reddy',
+        vehicleModel: 'Tata Nexon EV Max',
+        registrationNumber: 'KA 51 EV 2208',
+        reliabilityScore: 91,
+        totalCapacity: 1,
+        pickupLocation: 'Silk Board Flyover Bay',
+        etaMinutes: 12,
+        accentColor: AppColors.routeVehicleC,
+        passengers: [
+          GroupPassengerAllocation(
+            passengerId: 'gp8',
+            passengerName: 'Siddharth Rao',
+            pickupPoint: 'Silk Board Flyover Bay',
+            revisedFare: 79,
+            status: RecoveryAcceptanceStatus.pending,
+          ),
+        ],
+      ),
+    ];
+  }
+
+  static List<CancellationEvent> buildCancellationHistory() {
+    return const [
+      CancellationEvent(
+        id: 'CAN-701',
+        rideId: 'RIDE-9921',
+        routeLabel: 'Whitefield → Electronic City',
+        driverName: 'Arjun Deshmukh',
+        affectedPassengers: 8,
+        reason: CancellationReason.vehicleBreakdown,
+        notes: 'Rear tyre puncture verified with garage invoice photo.',
+        timestampLabel: '18 Dec · 08:12 AM',
+        recoveryStatus: 'Group Recovery Active (5/8 confirmed)',
+        verdict: ReviewVerdict.justified,
+        reliabilityDelta: 0,
+      ),
+      CancellationEvent(
+        id: 'CAN-694',
+        rideId: 'RIDE-9804',
+        routeLabel: 'Indiranagar → Airport T2',
+        driverName: 'Arjun Deshmukh',
+        affectedPassengers: 3,
+        reason: CancellationReason.personalReason,
+        notes: 'Cancelled 14 mins before departure without supporting proof.',
+        timestampLabel: '15 Dec · 06:40 AM',
+        recoveryStatus: 'Recovered via Meera Iyer',
+        verdict: ReviewVerdict.unjustified,
+        reliabilityDelta: -4.0,
+      ),
+      CancellationEvent(
+        id: 'CAN-680',
+        rideId: 'RIDE-9612',
+        routeLabel: 'Jayanagar → Bellandur',
+        driverName: 'Rajesh Kulkarni',
+        affectedPassengers: 2,
+        reason: CancellationReason.emergency,
+        notes: 'Hospital family emergency submitted for operator review.',
+        timestampLabel: '09 Dec · 07:55 AM',
+        recoveryStatus: 'Recovered via Vikram Nair',
+        verdict: ReviewVerdict.pendingReview,
+        reliabilityDelta: 0,
+      ),
+    ];
+  }
+
+  static List<NotificationItem> buildNotifications() {
+    return const [
+      NotificationItem(
+        id: 'n1',
+        category: NotificationCategory.backupFound,
+        title: '3 Backup Drivers Found',
+        body:
+            'Route match up to 95% ready for Indiranagar → Electronic City. Tap to approve your replacement.',
+        timeAgo: '2m ago',
+        isRead: false,
+      ),
+      NotificationItem(
+        id: 'n2',
+        category: NotificationCategory.cancellation,
+        title: 'Driver Cancellation Detected',
+        body:
+            'RIDE-9921 reported a vehicle breakdown. Recovery workflow is active for all 8 passengers.',
+        timeAgo: '4m ago',
+        isRead: false,
+      ),
+      NotificationItem(
+        id: 'n3',
+        category: NotificationCategory.fareChange,
+        title: 'Transparent Fare Update',
+        body:
+            'Revised backup fare with Meera Iyer is ₹125 (+₹4 vs original ₹121). Approval required before debit.',
+        timeAgo: '6m ago',
+        isRead: false,
+      ),
+      NotificationItem(
+        id: 'n4',
+        category: NotificationCategory.acceptance,
+        title: 'Booking Accepted by Rajesh',
+        body: 'Your seat on RIDE-1042 is confirmed. Boarding OTP: 4829.',
+        timeAgo: '38m ago',
+        isRead: true,
+      ),
+      NotificationItem(
+        id: 'n5',
+        category: NotificationCategory.booking,
+        title: 'Booking Confirmation #BK-8988',
+        body:
+            'Whitefield ITPL → KIA Airport T2 scheduled for tomorrow at 09:30 AM.',
+        timeAgo: '2h ago',
+        isRead: true,
+      ),
+      NotificationItem(
+        id: 'n6',
+        category: NotificationCategory.passengerAccepted,
+        title: 'Passenger Approved Recovery',
+        body:
+            'Rohan Mehta accepted allocation to Vehicle A (Toyota Innova Hycross).',
+        timeAgo: '3h ago',
+        isRead: true,
+      ),
+      NotificationItem(
+        id: 'n7',
+        category: NotificationCategory.reminder,
+        title: 'Trip Reminder',
+        body: 'Be at Koramangala Forum Gate 1 five minutes before pickup.',
+        timeAgo: '5h ago',
+        isRead: true,
+      ),
+      NotificationItem(
+        id: 'n8',
+        category: NotificationCategory.rating,
+        title: 'Rate Your Completed Ride',
+        body:
+            'How was your journey to Bellandur EcoSpace? Leave two-way feedback.',
+        timeAgo: '1d ago',
+        isRead: true,
+      ),
+      NotificationItem(
+        id: 'n9',
+        category: NotificationCategory.dispute,
+        title: 'Dispute Status Updated',
+        body:
+            'Case #DSP-204 moved to Pending Operator Review. Reliability score protected during review.',
+        timeAgo: '2d ago',
+        isRead: true,
+      ),
+    ];
+  }
+
+  static List<EmergencyContact> buildEmergencyContacts() {
+    return const [
+      EmergencyContact(
+        id: 'ec1',
+        name: 'Kavita Sharma',
+        relation: 'Mother',
+        phone: '+91 98450 88210',
+      ),
+      EmergencyContact(
+        id: 'ec2',
+        name: 'Raghav Verma',
+        relation: 'Emergency Buddy',
+        phone: '+91 99001 77432',
+      ),
+    ];
+  }
+
+  static List<DisputeCase> buildDisputes() {
+    return const [
+      DisputeCase(
+        id: 'DSP-204',
+        userName: 'Rajesh Kulkarni',
+        userRole: 'Driver',
+        subject: 'Appeal on Emergency Cancellation Review',
+        description:
+            'Hospital discharge slip uploaded for RIDE-9612. Requesting reclassification to Justified.',
+        submittedDate: '10 Dec 2026',
+        verdict: ReviewVerdict.appealed,
+      ),
+      DisputeCase(
+        id: 'DSP-199',
+        userName: 'Siddharth Rao',
+        userRole: 'Passenger',
+        subject: 'Incorrect No-Show Record Report',
+        description:
+            'Driver arrived at alternate gate; GPS ping attached showing I was waiting 4 minutes early.',
+        submittedDate: '12 Dec 2026',
+        verdict: ReviewVerdict.pendingReview,
+      ),
+    ];
+  }
+
+  static List<RatingRecord> buildRatingHistory() {
+    return const [
+      RatingRecord(
+        id: 'rt1',
+        fromName: 'Ananya Sharma',
+        toName: 'Rajesh Kulkarni',
+        rideRoute: 'Indiranagar → Electronic City',
+        overallStars: 5.0,
+        criteria: {
+          'Driving Behaviour': 5,
+          'Safety': 5,
+          'Cleanliness': 5,
+          'Punctuality': 5,
+          'Overall': 5,
+        },
+        tags: ['Smooth Driving', 'On Time', 'Clean Cabin'],
+        comment: 'Zero sudden braking and verified boarding OTP promptly.',
+        dateLabel: '16 Dec 2026',
+      ),
+      RatingRecord(
+        id: 'rt2',
+        fromName: 'Rajesh Kulkarni',
+        toName: 'Priya Menon',
+        rideRoute: 'Koramangala → Electronic City',
+        overallStars: 4.8,
+        criteria: {
+          'Behaviour': 5,
+          'Punctuality': 5,
+          'Communication': 5,
+          'Pickup Reliability': 4,
+          'Overall': 5,
+        },
+        tags: ['Polite', 'Ready at Pickup'],
+        comment: 'Great co-passenger, shared clear gate landmark.',
+        dateLabel: '15 Dec 2026',
+      ),
+      RatingRecord(
+        id: 'rt3',
+        fromName: 'Vikram Nair',
+        toName: 'Siddharth Rao',
+        rideRoute: 'HSR → Bellandur',
+        overallStars: 2.5,
+        criteria: {
+          'Behaviour': 3,
+          'Punctuality': 2,
+          'Communication': 2,
+          'Pickup Reliability': 3,
+          'Overall': 2.5,
+        },
+        tags: ['Late Arrival'],
+        comment: 'Delayed departure by 14 minutes without chat update.',
+        dateLabel: '12 Dec 2026',
+        isFlagged: true,
+      ),
+    ];
+  }
+}

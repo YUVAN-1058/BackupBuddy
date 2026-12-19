@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: backupbuddy_app
+      POSTGRES_PASSWORD: "7UWP4xgVGfIYrcNmBUzq5tmBTQStCg8h"
+    volumes:
+      - backupbuddy_app_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "ncRotcjOd5NfgIKY2jNFkwn5Hxa4yiz2"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: backupbuddy_app_test
+      POSTGRES_PASSWORD: "TyqttKYYHjkvyATlrun0hqa7kGCzYSFm"
+    volumes:
+      - backupbuddy_app_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "O7n8bY8pvpri-4Zo7zwQHFeQbmQFjF1V"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  backupbuddy_app_data:
+  backupbuddy_app_test_data:

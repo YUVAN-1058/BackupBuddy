@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - backupbuddy_app_client
+  - backupbuddy_app_server
+  - backupbuddy_app_flutter
+
