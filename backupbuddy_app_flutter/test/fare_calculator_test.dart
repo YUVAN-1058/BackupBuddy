@@ -16,14 +16,20 @@ void main() {
 
       expect(splits.length, 3);
       // Passenger A travels 3x farther than C, so their distance charge must be 3x
-      expect(splits[0].distanceCharge,
-          closeTo(splits[2].distanceCharge * 3, 0.05));
+      expect(
+        splits[0].distanceCharge,
+        closeTo(splits[2].distanceCharge * 3, 0.05),
+      );
       // Passenger B travels 2x farther than C
-      expect(splits[1].distanceCharge,
-          closeTo(splits[2].distanceCharge * 2, 0.05));
+      expect(
+        splits[1].distanceCharge,
+        closeTo(splits[2].distanceCharge * 2, 0.05),
+      );
       // Share percentages sum to 100%
-      final shareSum =
-          splits.fold<double>(0, (s, b) => s + b.overlapSharePercent);
+      final shareSum = splits.fold<double>(
+        0,
+        (s, b) => s + b.overlapSharePercent,
+      );
       expect(shareSum, closeTo(100, 0.1));
       // Longer ride costs more than shorter ride
       expect(splits[0].finalFare, greaterThan(splits[1].finalFare));

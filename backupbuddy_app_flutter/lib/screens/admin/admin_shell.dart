@@ -47,97 +47,107 @@ class _AdminShellState extends State<AdminShell> {
             Container(
               width: 230,
               decoration: const BoxDecoration(
-                color: AppColors.navy,
                 border: Border(right: BorderSide(color: AppColors.navySoft)),
               ),
-              child: SafeArea(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.fromLTRB(18, 20, 18, 20),
-                      child: BackupBuddyWordmark(logoSize: 30, onDark: true),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 18),
-                      child: Text(
-                        'FLEET OPERATIONS',
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.1,
-                          color: AppColors.tealBright,
+              child: Material(
+                color: AppColors.navy,
+                child: SafeArea(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.fromLTRB(18, 20, 18, 20),
+                        child: BackupBuddyWordmark(logoSize: 30, onDark: true),
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 18),
+                        child: Text(
+                          'FLEET OPERATIONS',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.1,
+                            color: AppColors.tealBright,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    ...List.generate(_destinations.length, (i) {
-                      final d = _destinations[i];
-                      final selected = _index == i;
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 2,
+                      const SizedBox(height: 10),
+                      ...List.generate(_destinations.length, (i) {
+                        final d = _destinations[i];
+                        final selected = _index == i;
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 2,
+                          ),
+                          child: ListTile(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            tileColor: selected
+                                ? AppColors.blueBright.withValues(alpha: 0.28)
+                                : Colors.transparent,
+                            leading: Icon(
+                              selected ? d.$2 : d.$1,
+                              color: selected
+                                  ? AppColors.tealBright
+                                  : Colors.white70,
+                            ),
+                            title: Text(
+                              d.$3,
+                              style: TextStyle(
+                                color: selected ? Colors.white : Colors.white70,
+                                fontWeight: selected
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                            onTap: () => setState(() => _index = i),
+                          ),
+                        );
+                      }),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                side: const BorderSide(color: Colors.white24),
+                              ),
+                              onPressed: () =>
+                                  state.switchRole(UserRole.passenger),
+                              icon: const Icon(
+                                Icons.swap_horiz_rounded,
+                                size: 17,
+                              ),
+                              label: const Text('Switch Role'),
+                            ),
+                            const SizedBox(height: 6),
+                            TextButton.icon(
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.white70,
+                              ),
+                              onPressed: () {
+                                state.signOut();
+                                Navigator.of(
+                                  context,
+                                ).popUntil((route) => route.isFirst);
+                              },
+                              icon: const Icon(
+                                Icons.arrow_back_rounded,
+                                size: 16,
+                              ),
+                              label: const Text('Back to Welcome'),
+                            ),
+                          ],
                         ),
-                        child: ListTile(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          tileColor: selected
-                              ? AppColors.blueBright.withValues(alpha: 0.28)
-                              : Colors.transparent,
-                          leading: Icon(
-                            selected ? d.$2 : d.$1,
-                            color: selected
-                                ? AppColors.tealBright
-                                : Colors.white70,
-                          ),
-                          title: Text(
-                            d.$3,
-                            style: TextStyle(
-                              color: selected ? Colors.white : Colors.white70,
-                              fontWeight: selected
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              fontSize: 13.5,
-                            ),
-                          ),
-                          onTap: () => setState(() => _index = i),
-                        ),
-                      );
-                    }),
-                    const Spacer(),
-                    Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          OutlinedButton.icon(
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              side: const BorderSide(color: Colors.white24),
-                            ),
-                            onPressed: () =>
-                                state.switchRole(UserRole.passenger),
-                            icon: const Icon(
-                              Icons.swap_horiz_rounded,
-                              size: 17,
-                            ),
-                            label: const Text('Switch Role'),
-                          ),
-                          const SizedBox(height: 6),
-                          TextButton.icon(
-                            style: TextButton.styleFrom(
-                              foregroundColor: Colors.white70,
-                            ),
-                            onPressed: state.signOut,
-                            icon: const Icon(Icons.logout_rounded, size: 16),
-                            label: const Text('Sign Out'),
-                          ),
-                        ],
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -2,9 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/brand_logo.dart';
-import 'welcome_screen.dart';
 
 /// Animated brand splash screen introducing Backup Buddy before onboarding.
 class SplashScreen extends StatefulWidget {
@@ -50,14 +50,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     Future.delayed(const Duration(milliseconds: 2200), () {
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder(
-          transitionDuration: const Duration(milliseconds: 520),
-          pageBuilder: (_, _, _) => const WelcomeScreen(),
-          transitionsBuilder: (_, animation, _, child) =>
-              FadeTransition(opacity: animation, child: child),
-        ),
-      );
+      AppStateScope.of(context).completeSplash();
     });
   }
 

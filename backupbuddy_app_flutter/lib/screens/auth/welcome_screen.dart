@@ -229,21 +229,33 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         Row(
           children: [
             _QuickRoleChip(
+              key: const Key('demo_passenger_btn'),
               label: 'Passenger',
               icon: Icons.person_outline_rounded,
-              onTap: () => state.signIn(role: UserRole.passenger),
+              onTap: () {
+                state.signIn(role: UserRole.passenger);
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              },
             ),
             const SizedBox(width: 8),
             _QuickRoleChip(
+              key: const Key('demo_driver_btn'),
               label: 'Driver',
               icon: Icons.directions_car_outlined,
-              onTap: () => state.signIn(role: UserRole.driver),
+              onTap: () {
+                state.signIn(role: UserRole.driver);
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              },
             ),
             const SizedBox(width: 8),
             _QuickRoleChip(
+              key: const Key('demo_admin_btn'),
               label: 'Admin',
               icon: Icons.dashboard_outlined,
-              onTap: () => state.signIn(role: UserRole.admin),
+              onTap: () {
+                state.signIn(role: UserRole.admin);
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              },
             ),
           ],
         ),
@@ -270,6 +282,7 @@ class _OnboardingSlide {
 
 class _QuickRoleChip extends StatelessWidget {
   const _QuickRoleChip({
+    super.key,
     required this.label,
     required this.icon,
     required this.onTap,

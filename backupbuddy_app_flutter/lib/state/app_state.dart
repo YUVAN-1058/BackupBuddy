@@ -24,6 +24,7 @@ class AppState extends ChangeNotifier {
   }
 
   // Auth / session state
+  bool _splashCompleted = false;
   bool _isAuthenticated = false;
   UserRole _currentRole = UserRole.passenger;
   String _userName = MockDataService.currentPassenger.name;
@@ -59,6 +60,7 @@ class AppState extends ChangeNotifier {
   late List<RatingRecord> _ratings;
 
   // Getters
+  bool get splashCompleted => _splashCompleted;
   bool get isAuthenticated => _isAuthenticated;
   UserRole get currentRole => _currentRole;
   String get userName => _userName;
@@ -112,12 +114,19 @@ class AppState extends ChangeNotifier {
       confirmedGroupPassengers == totalGroupPassengers;
 
   // --- Auth actions ---
+  void completeSplash() {
+    if (_splashCompleted) return;
+    _splashCompleted = true;
+    notifyListeners();
+  }
+
   void signIn({
     required UserRole role,
     String? name,
     String? email,
     String? phone,
   }) {
+    _splashCompleted = true;
     _currentRole = role;
     _isAuthenticated = true;
     if (name != null && name.trim().isNotEmpty) _userName = name.trim();

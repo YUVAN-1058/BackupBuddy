@@ -38,6 +38,20 @@ class DriverHomeScreen extends StatelessWidget {
           children: [
             Row(
               children: [
+                IconButton(
+                  key: const Key('driver_back_btn'),
+                  tooltip: 'Back to Welcome',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () {
+                    state.signOut();
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  },
+                  icon: const Icon(
+                    Icons.arrow_back_rounded,
+                    color: AppColors.navy,
+                  ),
+                ),
+                const SizedBox(width: 4),
                 const BackupBuddyWordmark(logoSize: 30),
                 const Spacer(),
                 IconButton(

@@ -23,6 +23,15 @@ class AdminDashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          key: const Key('admin_back_btn'),
+          tooltip: 'Back to Welcome',
+          onPressed: () {
+            state.signOut();
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.navy),
+        ),
         title: const Text('Fleet Operator Command'),
         actions: [
           TextButton.icon(

@@ -57,9 +57,23 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
-            // Top bar with brand & notification + avatar
+            // Top bar with back, brand & notification + safety
             Row(
               children: [
+                IconButton(
+                  key: const Key('passenger_back_btn'),
+                  tooltip: 'Back to Welcome',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () {
+                    state.signOut();
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  },
+                  icon: const Icon(
+                    Icons.arrow_back_rounded,
+                    color: AppColors.navy,
+                  ),
+                ),
+                const SizedBox(width: 4),
                 const BackupBuddyWordmark(logoSize: 30),
                 const Spacer(),
                 IconButton(

@@ -303,8 +303,9 @@ class _LoginScreenState extends State<LoginScreen> {
               label: const Text('Verify with OTP Instead'),
             ),
             const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 const Text("Don't have an account? "),
                 TextButton(
@@ -444,8 +445,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: const Text('Continue to OTP Verification'),
             ),
             const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 const Text('Already registered? '),
                 TextButton(

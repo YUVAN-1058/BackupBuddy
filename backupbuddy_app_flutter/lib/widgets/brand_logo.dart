@@ -120,41 +120,46 @@ class BackupBuddyWordmark extends StatelessWidget {
       children: [
         BackupBuddyLogoMark(size: logoSize, onDark: onDark),
         const SizedBox(width: 11),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            RichText(
-              text: TextSpan(
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: logoSize * 0.52,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.4,
-                  color: onDark ? Colors.white : AppColors.navy,
-                ),
-                children: [
-                  const TextSpan(text: 'BACKUP '),
-                  TextSpan(
-                    text: 'BUDDY',
-                    style: TextStyle(
-                      color: onDark ? AppColors.tealBright : AppColors.teal,
-                    ),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RichText(
+                overflow: TextOverflow.ellipsis,
+                text: TextSpan(
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: logoSize * 0.52,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.4,
+                    color: onDark ? Colors.white : AppColors.navy,
                   ),
-                ],
-              ),
-            ),
-            if (showTagline)
-              Text(
-                'Share the Route. Split the Cost. Never Lose the Journey.',
-                style: GoogleFonts.inter(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: onDark
-                      ? Colors.white.withValues(alpha: 0.78)
-                      : AppColors.textMuted,
+                  children: [
+                    const TextSpan(text: 'BACKUP '),
+                    TextSpan(
+                      text: 'BUDDY',
+                      style: TextStyle(
+                        color: onDark ? AppColors.tealBright : AppColors.teal,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-          ],
+              if (showTagline)
+                Text(
+                  'Share the Route. Split the Cost. Never Lose the Journey.',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: onDark
+                        ? Colors.white.withValues(alpha: 0.78)
+                        : AppColors.textMuted,
+                  ),
+                ),
+            ],
+          ),
         ),
       ],
     );

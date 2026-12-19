@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'client.dart';
 import 'models/app_models.dart';
 import 'screens/admin/admin_shell.dart';
+import 'screens/auth/auth_screens.dart';
 import 'screens/auth/splash_screen.dart';
+import 'screens/auth/welcome_screen.dart';
 import 'screens/driver/driver_shell.dart';
 import 'screens/passenger/passenger_shell.dart';
 import 'state/app_state.dart';
@@ -32,11 +34,26 @@ class BackupBuddyApp extends StatefulWidget {
 
 class _BackupBuddyAppState extends State<BackupBuddyApp> {
   final AppState _appState = AppState();
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   void dispose() {
     _appState.dispose();
     super.dispose();
+  }
+
+  Widget _resolveHome() {
+    if (!_appState.splashCompleted) {
+      return const SplashScreen();
+    }
+    if (!_appState.isAuthenticated) {
+      return const WelcomeScreen();
+    }
+    return switch (_appState.currentRole) {
+      UserRole.passenger => const PassengerShell(),
+      UserRole.driver => const DriverShell(),
+      UserRole.admin => const AdminShell(),
+    };
   }
 
   @override
@@ -47,17 +64,28 @@ class _BackupBuddyAppState extends State<BackupBuddyApp> {
         listenable: _appState,
         builder: (context, _) {
           return MaterialApp(
+            navigatorKey: _navigatorKey,
             title: 'Backup Buddy',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             themeMode: ThemeMode.light,
-            home: _appState.isAuthenticated
-                ? switch (_appState.currentRole) {
-                    UserRole.passenger => const PassengerShell(),
-                    UserRole.driver => const DriverShell(),
-                    UserRole.admin => const AdminShell(),
-                  }
-                : const SplashScreen(),
+            routes: {
+              '/welcome': (_) => const WelcomeScreen(),
+              '/login': (_) => const LoginScreen(),
+              '/register': (_) => const RegisterScreen(),
+              '/passenger': (_) => const PassengerShell(),
+              '/driver': (_) => const DriverShell(),
+              '/admin': (_) => const AdminShell(),
+            },
+            home: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 360),
+              child: KeyedSubtree(
+                key: ValueKey(
+                  '${_appState.splashCompleted}-${_appState.isAuthenticated}-${_appState.currentRole.name}',
+                ),
+                child: _resolveHome(),
+              ),
+            ),
           );
         },
       ),
